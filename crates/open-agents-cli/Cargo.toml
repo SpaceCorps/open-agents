@@ -1,0 +1,42 @@
+[package]
+name = "open-agents-cli"
+description = "open-agents: run CLI coding agents as self-learning prompt programs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lib]
+name = "open_agents_cli"
+path = "src/lib.rs"
+
+# Two names for one program: `open-agents` is unambiguous, `oa` is what you actually type.
+[[bin]]
+name = "open-agents"
+path = "src/bin/open-agents.rs"
+
+[[bin]]
+name = "oa"
+path = "src/bin/oa.rs"
+
+[dependencies]
+open-agents-core = { path = "../open-agents-core" }
+anyhow.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+dirs.workspace = true
+shell-words.workspace = true
+include_dir.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

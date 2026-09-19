@@ -1,0 +1,42 @@
+[workspace]
+members = ["crates/open-agents-core", "crates/open-agents-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "FSL-1.1-ALv2"
+repository = "https://github.com/SpaceCorps/open-agents"
+homepage = "https://github.com/SpaceCorps/open-agents"
+authors = ["SpaceCorps"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.11", features = ["v4"] }
+walkdir = "2.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dirs = "5.0"
+rusqlite = { version = "0.32", features = ["bundled"] }
+include_dir = "0.7"
+clap_complete = "4.5"
+shell-words = "1.1"
+tempfile = "3"
+
+# Debug info is the single biggest consumer of disk in CI; the tests and the CLI are both usable
+# without it, and a runner that fills its disk fails in a way that looks like a flaky build.
+[profile.dev]
+debug = 0
+strip = "debuginfo"
+
+[profile.test]
+debug = 0
+strip = "debuginfo"

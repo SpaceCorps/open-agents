@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+.DS_Store
+# Memory is written by agents at run time and is never committed.
+agents/*/Memory/*
+!agents/*/Memory/.gitkeep
