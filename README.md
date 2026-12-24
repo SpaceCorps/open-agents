@@ -1,7 +1,13 @@
-# open-agents
+# open-agents: one CLI for Claude Code, Codex, Gemini and other coding agents
 
-Drive any locally installed coding-agent CLI from one interface, and give it memory that survives
-the run.
+[![CI](https://github.com/SpaceCorps/open-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/open-agents/actions/workflows/ci.yml)
+[![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-blue)](LICENSE)
+
+**open-agents drives any locally installed coding-agent CLI from one interface, and gives it memory
+that survives the run.** Switch between Claude Code, Codex, Gemini, OpenCode, Copilot and others without
+relearning flags, and turn a task you repeat into an agent that remembers what it learned.
+
+[What it is](#what-it-is) · [Usage](#usage) · [Providers](#providers) · [Configuration](#configuration) · [Writing a promptware](#writing-a-promptware)
 
 ```bash
 cargo install --git https://github.com/SpaceCorps/open-agents open-agents-cli
@@ -144,6 +150,15 @@ cargo fmt --all --check
 `open-agents-core` is the library — providers, the firmware compiler, the run supervisor and store —
 and is usable on its own. `open-agents-cli` is the binary. See [AGENTS.md](AGENTS.md) for the
 invariants that are easy to break.
+
+## Related projects
+
+- [open-browser](https://github.com/SpaceCorps/open-browser): a persistent Chrome session for AI agents, one shell command per action
+- [open-apply](https://github.com/SpaceCorps/open-apply): run a job search with an AI agent
+- [Claude Sessions CLI](https://github.com/SpaceCorps/Claude-Sessions-Cli): recover Claude desktop Code sessions after switching accounts
+- [rux](https://github.com/SpaceCorps/rux): one tool for Rust toolchains, builds and disk use
+
+Built by [SpaceCorps](https://spacecorps.tech). More projects: [github.com/SpaceCorps](https://github.com/SpaceCorps).
 
 ## Licence
 
